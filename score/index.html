@@ -166,6 +166,7 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
       <p class="hint" id="newHint">Choose the quiz you are playing.</p>
       <div class="modes">
         <button class="mode" data-mode="qn1"><b>Quiz Night #1</b><span>50 questions · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="zi1"><b>Zoomed In!</b><span>50 flags · 5 rounds · joker round</span></button>
         <div class="mode" role="group" aria-label="Any GuessHatch quiz"><b>Any GuessHatch quiz</b><span>Just count your right answers</span>
           <div class="free" style="margin-top:8px"><button class="chip" data-mode="f25">25</button><button class="chip" data-mode="f50">50</button><button class="chip" data-mode="f100">100</button><button class="chip" data-mode="f0">No limit</button></div>
         </div>
@@ -183,6 +184,7 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
 {
 const MODES={
   qn1:{name:"Quiz Night #1",short:"Quiz Night #1",total:50,size:10,names:["Warm-up: flags","On the map","Picture round","True or Trap","EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  zi1:{name:"Zoomed In!",short:"GuessHatch Zoomed In!",total:50,size:10,names:["Easy zoom","Medium zoom","Hard zoom","EGGspert zoom","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
   f25:{name:"Any quiz · 25",short:"GuessHatch quiz",total:25,size:10},
   f50:{name:"Any quiz · 50",short:"GuessHatch quiz",total:50,size:10},
   f100:{name:"Any quiz · 100",short:"GuessHatch quiz",total:100,size:10},
