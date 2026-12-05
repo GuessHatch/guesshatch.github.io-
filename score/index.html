@@ -180,6 +180,7 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
       <h2>New game</h2>
       <p class="hint" id="newHint">Choose the quiz you are playing.</p>
       <div class="modes">
+        <button class="mode" data-mode="lad2"><b>The Golden Egg Ladder</b><span>15 questions · each one harder · safe steps 5 and 10</span></button>
         <button class="mode" data-mode="y26"><b>The Big Quiz of 2026</b><span>50 questions · 5 rounds · joker round</span></button>
         <button class="mode" data-mode="xny"><b>Christmas &amp; New Year Quiz</b><span>50 questions · 5 rounds · joker round</span></button>
         <button class="mode" data-mode="gk1"><b>General Knowledge Quiz</b><span>50 questions · 5 rounds · joker round</span></button>
@@ -232,6 +233,7 @@ const MODES={
 const GEN=()=>({name:"GuessHatch Quiz",short:"GuessHatch Quiz",total:50,size:10,names:["Questions 1–10","Questions 11–20","Questions 21–30","Questions 31–40","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]});
 // every later ladder quiz (#lad2, #lad3 …) gets the same ladder without a new upload
 const LAD=()=>Object.assign({},MODES.lad1,{name:"The Golden Egg Ladder",ladder:{safe:[5,10]}});
+MODES.lad2=LAD();   // 5/12: the ladder has its own button on the list
 const WED={clu:"clu1",one:"one1",cls:"cls1"};   // #clu2, #one3, #cls2 … play like the first of their kind
 const known=h=>{if(!h)return false;if(MODES[h])return true;if(/^lad[0-9]{1,3}$/.test(h)){MODES[h]=LAD();return true}const w=/^(clu|one|cls)[0-9]{1,3}$/.exec(h);if(w){MODES[h]=Object.assign({},MODES[WED[w[1]]]);return true}if(/^[a-z]{1,4}[0-9]{1,3}$/.test(h)){MODES[h]=GEN();return true}return false};
 const KG="gh-score-game",KH="gh-score-history";
@@ -375,12 +377,12 @@ function start(data){
   const h=(location.hash||"").slice(1);
   known(h);if(S&&S.mode)known(S.mode);
   if(!S||!MODES[S.mode])S=fresh(MODES[h]?h:"qn1");
-  else if(MODES[h]&&h!==S.mode&&(!S.marks.length||S.done))S=fresh(h);
+  else if(MODES[h]&&h!==S.mode)S=fresh(h);
   render();
 }
 hot&&hot.snapshot&&hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);known(h);if(MODES[h]&&h!==S.mode&&(!S.marks.length||S.done)){S=fresh(h);commit()}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);known(h);if(MODES[h]&&h!==S.mode){S=fresh(h);commit()}});
 }
 </script>
 </body>
