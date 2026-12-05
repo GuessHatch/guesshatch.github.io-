@@ -49,6 +49,12 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .big{min-height:76px;font:400 26px/1 "Lilita One",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 -6px rgba(0,0,0,.25)}
 .big:active{transform:translateY(2px);box-shadow:inset 0 -3px rgba(0,0,0,.25)}
 .big svg{width:30px;height:30px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.opt{min-height:66px;border-radius:16px;border:0;background:var(--ok);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:inset 0 -5px rgba(0,0,0,.25)}
+.opt b{font:400 26px/1 "Lilita One",sans-serif}.opt span{font-size:13px;font-weight:700;opacity:.95}
+.opt.miss{background:var(--no)}.opt:active{transform:translateY(2px)}
+.pip b{font:400 15px/1 "Lilita One",sans-serif;color:#fff}
+.btns[hidden],.opts[hidden]{display:none}
 #no{background:var(--no)}
 #ok{background:var(--ok)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
@@ -74,6 +80,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .pip svg{width:62%;height:62%}
 .pip.ok{background:var(--ok);border-color:var(--ok)}
 .pip.no{border-color:var(--no);color:var(--no)}
+.pip.pass{border-color:var(--yel);color:var(--yel);font-weight:700}
+#helpers{grid-template-columns:1fr 1fr}#helpers .chip{font-size:15px;padding:10px 6px}
 .pip.now{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,214,10,.3)}
 .res{text-align:center}
 .res .tot{font:400 clamp(56px,10vw,84px)/1 "Lilita One",sans-serif;color:var(--yel);white-space:nowrap}
@@ -127,9 +135,10 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
       <text id="rateTop" x="200" y="138" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="46" fill="#ffd60a" stroke="#0a1a52" stroke-width="8" paint-order="stroke" opacity="0"></text>
     </svg>
     <div id="play">
-      <p class="qline">Question <b id="qn">1</b> <span id="qof">of 50</span></p>
+      <p class="qline"><span id="qword">Question</span> <b id="qn">1</b> <span id="qof">of 50</span></p>
       <p class="sub" id="qround">Round 1 · Warm-up: flags</p>
-      <div class="btns">
+      <div class="opts" id="opts" hidden></div>
+      <div class="btns" id="btns">
         <button class="big" id="no" aria-label="Missed it"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Missed</button>
         <button class="big" id="ok" aria-label="Got it right"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Got it</button>
       </div>
@@ -152,9 +161,15 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
   </section>
 
   <div class="side">
+    <section class="card" id="helpCard" hidden>
+      <h2>Your step</h2>
+      <p class="hint" id="stepLine"></p>
+      <p class="hint">Two helpers, once each – call them before the answer is shown. <b>Double guess</b>: pick two answers. <b>Free pass</b>: skip the question and stay on your step.</p>
+      <div class="chips" id="helpers"><button class="chip" id="hDg" aria-pressed="false">Double guess</button><button class="chip" id="hFp" aria-pressed="false">Free pass</button></div>
+    </section>
     <section class="card" id="jokerCard">
       <h2>Joker round</h2>
-      <p class="hint">Pick one round from 1 to 4 before it starts. Your points there count double.</p>
+      <p class="hint">Pick one round from 1 to <span id="jmax">4</span> before it starts. Your points there count double.</p>
       <div class="chips" id="chips"></div>
     </section>
     <section class="card">
@@ -165,6 +180,13 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
       <h2>New game</h2>
       <p class="hint" id="newHint">Choose the quiz you are playing.</p>
       <div class="modes">
+        <button class="mode" data-mode="y26"><b>The Big Quiz of 2026</b><span>50 questions · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="xny"><b>Christmas &amp; New Year Quiz</b><span>50 questions · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="gk1"><b>General Knowledge Quiz</b><span>50 questions · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="gd1"><b>Globe Drop</b><span>50 pins · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="us1"><b>US State Flags</b><span>50 flags · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="mw1"><b>Most People Get These Wrong</b><span>50 questions · 5 rounds · joker round</span></button>
+        <button class="mode" data-mode="wy1"><b>Where Are You Watching From?</b><span>50 questions · 5 rounds · joker round</span></button>
         <button class="mode" data-mode="qn1"><b>Quiz Night #1</b><span>50 questions · 5 rounds · joker round</span></button>
         <button class="mode" data-mode="zi1"><b>Zoomed In!</b><span>50 flags · 5 rounds · joker round</span></button>
         <div class="mode" role="group" aria-label="Any GuessHatch quiz"><b>Any GuessHatch quiz</b><span>Just count your right answers</span>
@@ -183,26 +205,52 @@ footer{color:var(--mute);font-size:13px;font-weight:600;padding-block:6px 28px}
 <script>
 {
 const MODES={
+  y26:{name:"The Big Quiz of 2026",short:"The Big Quiz of 2026",total:50,size:10,names:["Warm-up","The year 2026","Picture round","The traps","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  xny:{name:"Christmas & New Year Quiz",short:"Christmas & New Year Quiz",total:50,size:10,names:["Christmas warm-up","Winter wonders","General knowledge","New Year traps","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  gk1:{name:"General Knowledge Quiz",short:"GuessHatch General Knowledge",total:50,size:10,names:["Warm-up","Picture round","Science & nature","The traps","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  gd1:{name:"Globe Drop",short:"GuessHatch Globe Drop",total:50,size:10,names:["The big ones","Around the world","Hard pins","The tiniest countries","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  us1:{name:"US State Flags",short:"GuessHatch US State Flags",total:50,size:10,names:["Easy flags","Medium flags","Hard flags","EGGspert flags","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
   qn1:{name:"Quiz Night #1",short:"Quiz Night #1",total:50,size:10,names:["Warm-up: flags","On the map","Picture round","True or Trap","EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
   zi1:{name:"Zoomed In!",short:"GuessHatch Zoomed In!",total:50,size:10,names:["Easy zoom","Medium zoom","Hard zoom","EGGspert zoom","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  // 4/12: wy1 = fri 29/1 (has a button); mw1 = bank, reached through its QR code only until it gets a date
+  wy1:{name:"Where Are You Watching From?",short:"GuessHatch: Where Are You Watching From?",total:50,size:10,names:["Warm-up","Picture round","Food","Did you know?","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  // 4/12: the 100-question flagship (no date yet – reached through its QR code)
+  ug1:{name:"The Ultimate General Knowledge Quiz",short:"GuessHatch Ultimate GK Quiz",total:100,size:10,names:["Geography","History","Science","Animals & nature","Movies & TV","Music","Food & drink","Sports","Space","The EGGspert final"],joker:[1,2,3,4,5,6,7,8,9],scale:[[99,"EGGspert!"],[70,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  mw1:{name:"Most People Get These Wrong",short:"GuessHatch: Most People Get These Wrong",total:50,size:10,names:["Myths we all learned","The map is lying","Picture round","Timeline traps","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  // 4/12: The Golden Egg Ladder – 15 questions, a right answer = one step up, a miss = back to your last safe step
+  lad1:{name:"The Golden Egg Ladder",short:"GuessHatch Golden Egg Ladder",total:15,size:3,names:["Easy","Medium","Hard","EGGspert","EGGspert II"],ladder:{safe:[5,10]},scale:[[15,"EGGspert!"],[10,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  clu1:{name:"Guess the Country in 5 Clues",short:"GuessHatch 5 Clues",total:10,size:2,level:1,names:["Easy","Medium","Hard","EGGspert","EGGspert II"],opts:[5,4,3,2,1,0],optLab:["Clue 1","Clue 2","Clue 3","Clue 4","Clue 5","Missed"],unit:"Country",hint:"Which clue did you get it on?",topLab:"first-clue guesses",gotLab:"countries guessed",scale:[[40,"EGGspert!"],[25,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  one1:{name:"One Life Quiz",short:"GuessHatch One Life Quiz",total:30,size:6,level:1,life:1,names:["Easy","Medium","Hard","EGGspert","EGGspert II"],hint:"One mistake and you're out!",scale:[[25,"EGGspert!"],[12,"EGGcellent!"],[0,"EGGsplorer!"]]},
+  cls1:{name:"Closest Wins",short:"GuessHatch Closest Wins",total:12,size:3,level:1,names:["Easy","Medium","Hard","EGGspert"],opts:[3,1,0],optLab:["Bullseye","Close","Missed"],hint:"How close was your guess?",topLab:"bullseyes",gotLab:"guesses that scored",scale:[[28,"EGGspert!"],[16,"EGGcellent!"],[0,"EGGsplorer!"]]},
   f25:{name:"Any quiz · 25",short:"GuessHatch quiz",total:25,size:10},
   f50:{name:"Any quiz · 50",short:"GuessHatch quiz",total:50,size:10},
   f100:{name:"Any quiz · 100",short:"GuessHatch quiz",total:100,size:10},
   f0:{name:"Any quiz · no limit",short:"GuessHatch quiz",total:0,size:10}
 };
+// 4/12: any new Quiz Night-format quiz works without a new upload – an unknown code in the link (#sy1, #qn2 …)
+// becomes a standard game: 50 questions, 5 rounds of 10, joker round 1–4, the same EGGspert scale.
+const GEN=()=>({name:"GuessHatch Quiz",short:"GuessHatch Quiz",total:50,size:10,names:["Questions 1–10","Questions 11–20","Questions 21–30","Questions 31–40","The EGGspert final"],joker:[1,2,3,4],scale:[[54,"EGGspert!"],[38,"EGGcellent!"],[0,"EGGsplorer!"]]});
+// every later ladder quiz (#lad2, #lad3 …) gets the same ladder without a new upload
+const LAD=()=>Object.assign({},MODES.lad1,{name:"The Golden Egg Ladder",ladder:{safe:[5,10]}});
+const WED={clu:"clu1",one:"one1",cls:"cls1"};   // #clu2, #one3, #cls2 … play like the first of their kind
+const known=h=>{if(!h)return false;if(MODES[h])return true;if(/^lad[0-9]{1,3}$/.test(h)){MODES[h]=LAD();return true}const w=/^(clu|one|cls)[0-9]{1,3}$/.exec(h);if(w){MODES[h]=Object.assign({},MODES[WED[w[1]]]);return true}if(/^[a-z]{1,4}[0-9]{1,3}$/.test(h)){MODES[h]=GEN();return true}return false};
 const KG="gh-score-game",KH="gh-score-history";
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const hot=window.claude&&window.claude.hot;
 let S,hist=load(KH,[]),armed=null;
-const fresh=m=>({mode:m,marks:[],joker:0,done:false});
+const fresh=m=>({mode:m,marks:[],joker:0,done:false,dg:false,fp:false});
 const M=()=>MODES[S.mode]||MODES.qn1;
 const round=i=>Math.floor(i/M().size);
-const base=()=>S.marks.reduce((a,b)=>a+b,0);
+const LD=()=>M().ladder;
+// the ladder: 1 = right (one step up), 0 = missed (back to the last safe step), 2 = free pass (stay)
+function stepNow(){const sf=M().ladder.safe;let s=0;for(const v of S.marks){if(v===1)s++;else if(v===0){let f=0;for(const x of sf)if(x<=s)f=x;s=f}}return s}
+const right=()=>S.marks.filter(v=>v===1).length;
+const base=()=>LD()?stepNow():S.marks.reduce((a,b)=>a+b,0);
 const bonus=()=>S.joker?S.marks.filter((v,i)=>round(i)===S.joker-1).reduce((a,b)=>a+b,0):0;
-const maxPts=()=>{const m=M();return m.total?m.total+(m.joker?m.size:0):S.marks.length};
-function streaks(){let c=0,b=0;for(const v of S.marks){c=v?c+1:0;b=Math.max(b,c)}return{cur:c,best:b}}
+const maxPts=()=>{const m=M();return m.opts?m.total*m.opts[0]:m.total?m.total+(m.joker?m.size:0):S.marks.length};
+function streaks(){let c=0,b=0;for(const v of S.marks){c=v===1?c+1:0;b=Math.max(b,c)}return{cur:c,best:b}}
 function rating(t){const m=M();if(!m.scale)return"";for(const [min,l] of m.scale)if(t>=min)return l;return""}
 const svgOk='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const svgNo='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -228,11 +276,11 @@ function drawBoard(){
   const total=m.total||Math.max(10,Math.ceil((n+1)/10)*10);
   const nr=Math.ceil(total/m.size);let h="";
   for(let r=0;r<nr;r++){
-    const a=r*m.size,b=Math.min(total,a+m.size),pts=S.marks.slice(a,b).reduce((x,y)=>x+y,0),seen=Math.max(0,Math.min(b,n)-a);
-    const name=m.names?`Round ${r+1} · ${m.names[r]}`:`Questions ${a+1}–${b}`;
+    const a=r*m.size,b=Math.min(total,a+m.size),pts=m.opts?S.marks.slice(a,b).reduce((x,y)=>x+y,0):S.marks.slice(a,b).filter(v=>v===1).length,seen=Math.max(0,Math.min(b,n)-a);
+    const name=m.names?`${m.ladder||m.level?"Level":"Round"} ${r+1} · ${m.names[r]}`:`Questions ${a+1}–${b}`;
     const jk=S.joker===r+1?'<span class="x2">×2</span>':"";
-    let p="";for(let i=a;i<b;i++){const v=S.marks[i];p+=`<span class="pip ${v===1?"ok":v===0?"no":i===n&&!S.done?"now":""}">${v===1?svgOk:v===0?svgNo:""}</span>`}
-    h+=`<div class="row"><div class="lab"><span>${name}${jk}</span><b>${seen?pts+"/"+seen:""}</b></div><div class="pips">${p}</div></div>`;
+    let p="";for(let i=a;i<b;i++){const v=S.marks[i];if(m.opts){p+=`<span class="pip ${v>0?"ok":v===0?"no":i===n&&!S.done?"now":""}">${v>0?"<b>"+v+"</b>":v===0?svgNo:""}</span>`;continue}p+=`<span class="pip ${v===1?"ok":v===0?"no":v===2?"pass":i===n&&!S.done?"now":""}">${v===1?svgOk:v===0?svgNo:v===2?"–":""}</span>`}
+    h+=`<div class="row"><div class="lab"><span>${name}${jk}</span><b>${seen?(m.opts?pts+" pts":pts+"/"+seen):""}</b></div><div class="pips">${p}</div></div>`;
   }
   $("rows").innerHTML=h;
 }
@@ -241,12 +289,22 @@ function drawJoker(){
   const n=S.marks.length;
   $("chips").innerHTML=m.joker.map(r=>{const locked=n>(r-1)*m.size||S.done;return `<button class="chip" data-j="${r}" aria-pressed="${S.joker===r}" ${locked?"disabled":""}>Round ${r}</button>`}).join("");
 }
+function drawHelp(){
+  const m=M();$("helpCard").hidden=!m.ladder;if(!m.ladder)return;
+  const s=stepNow();let f=0;for(const x of m.ladder.safe)if(x<=s)f=x;
+  $("stepLine").textContent=S.done?`You finished on step ${s}.`:`You are on step ${s}. A miss now takes you back to ${f?"step "+f:"the start"}.`;
+  $("hDg").setAttribute("aria-pressed",!!S.dg);$("hDg").textContent=S.dg?"Double guess – used":"Double guess";
+  $("hFp").disabled=!!S.fp||S.done;$("hFp").setAttribute("aria-pressed",!!S.fp);$("hFp").textContent=S.fp?"Free pass – used":"Free pass";
+}
 function drawPlay(){
   const m=M(),n=S.marks.length;
   $("play").hidden=S.done;$("result").hidden=!S.done;
   $("modeName").textContent=m.name;
-  $("qn").textContent=n+1;$("qof").textContent=m.total?"of "+m.total:"";
-  $("qround").textContent=m.names?`Round ${round(n)+1} · ${m.names[round(n)]}`:"Tap after every answer is revealed";
+  if(m.joker&&$("jmax"))$("jmax").textContent=m.joker[m.joker.length-1];
+  $("qn").textContent=n+1;$("qof").textContent=m.total?"of "+m.total:"";$("qword").textContent=m.unit||"Question";
+  $("btns").hidden=!!m.opts;$("opts").hidden=!m.opts;
+  if(m.opts)$("opts").innerHTML=m.opts.map((v,i)=>`<button class="opt${v?"":" miss"}" data-v="${v}"><b>${v?"+"+v:"0"}</b><span>${m.optLab[i]}</span></button>`).join("");
+  $("qround").textContent=m.hint?`Level ${round(n)+1} · ${m.names[round(n)]} · ${m.hint}`:m.ladder?`Level ${round(n)+1} · ${m.names[round(n)]} · you are on step ${stepNow()}`:m.names?`Round ${round(n)+1} · ${m.names[round(n)]}`:"Tap after every answer is revealed";
   $("undo").disabled=!n;$("finish").hidden=!!m.total||!n;
   $("reset").textContent=armed==="reset"?"Tap again to start over":"Start over";
 }
@@ -255,12 +313,15 @@ function drawResult(){
   const m=M(),t=base()+bonus(),mx=maxPts(),st=streaks();
   $("rTot").innerHTML=`${t}<small>/${mx}</small>`;
   $("rRate").textContent=rating(t)||"Well played!";
-  const f=[[base(),"right answers"],[st.best,"best streak"]];
+  const tops=m.opts?S.marks.filter(v=>v===m.opts[0]).length:0;
+  const f=m.opts?[[S.marks.filter(v=>v>0).length,m.gotLab],[tops,m.topLab]]:m.life?[[t,"right in a row"],[m.total-t,"questions left"]]:[[m.ladder?right():base(),"right answers"],[st.best,"best streak"]];
+  if(m.ladder)f.splice(1,0,[(S.dg?1:0)+(S.fp?1:0),"helpers used"]);
   if(m.joker)f.splice(1,0,[S.joker?"+"+bonus():"–",S.joker?"joker, round "+S.joker:"no joker picked"]);
   $("rFacts").innerHTML=f.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
-  let txt=`${m.short}: ${t}/${mx} 🥚`;const bits=[];
+  let txt=m.ladder?`${m.short}: step ${t} of ${mx} 🥚`:`${m.short}: ${t}/${mx} 🥚`;const bits=[];
+  if(m.ladder)bits.push((S.dg?1:0)+(S.fp?1:0)+" of 2 helpers used");
   if(m.joker&&S.joker)bits.push("joker: round "+S.joker);
-  bits.push("best streak "+st.best);
+  if(m.opts)bits.push(tops+" "+m.topLab);else if(m.life)bits.push(t>=m.total?"all "+m.total+" on one life":"out on question "+(t+1));else bits.push("best streak "+st.best);
   txt+=` (${bits.join(", ")})`;if(rating(t))txt+=" – "+rating(t);
   $("cText").value=txt;
 }
@@ -268,7 +329,7 @@ function drawHist(){
   $("histCard").hidden=!hist.length;
   $("hist").innerHTML=hist.slice(0,8).map(g=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=g.name+" · "+g.date;const b=document.createElement("span");b.textContent=g.score+"/"+g.max;li.append(a,b);return li.outerHTML}).join("");
 }
-function render(){drawEgg();drawBoard();drawJoker();drawPlay();drawResult();drawHist();$("newHint").textContent=armed&&armed!=="reset"?"Tap again to end this game and start the new one.":"Choose the quiz you are playing.";}
+function render(){drawEgg();drawBoard();drawJoker();drawHelp();drawPlay();drawResult();drawHist();$("newHint").textContent=armed&&armed!=="reset"?"Tap again to end this game and start the new one.":"Choose the quiz you are playing.";}
 function commit(){save(KG,S);render()}
 function finish(){
   S.done=true;const d=new Date();
@@ -278,43 +339,48 @@ function finish(){
 function mark(v){
   if(S.done)return;const m=M();
   S.marks.push(v);armed=null;
-  if(m.total&&S.marks.length>=m.total)finish();
+  if((m.life&&v===0)||(m.total&&S.marks.length>=m.total))finish();
   commit();bump(v?"wob":"dim");
 }
 function undo(){
   if(!S.marks.length)return;
   if(S.done){S.done=false;hist.shift();save(KH,hist)}
-  S.marks.pop();armed=null;commit();
+  if(S.marks.pop()===2)S.fp=false;armed=null;commit();
 }
 function newGame(mode){
   if(S.marks.length&&!S.done&&armed!==mode){armed=mode;render();return}
   armed=null;S=fresh(mode);commit();
 }
+$("opts").onclick=e=>{const b=e.target.closest("[data-v]");if(b)mark(+b.dataset.v)};
 $("ok").onclick=()=>mark(1);
 $("no").onclick=()=>mark(0);
 $("undo").onclick=undo;$("undo2").onclick=undo;
 $("finish").onclick=()=>{if(S.marks.length){finish();commit()}};
 $("reset").onclick=()=>{if(armed!=="reset"){armed="reset";render();setTimeout(()=>{if(armed==="reset"){armed=null;render()}},3000);return}armed=null;S=fresh(S.mode);commit()};
 $("again").onclick=()=>{S=fresh(S.mode);armed=null;commit()};
+$("hDg").onclick=()=>{if(S.done)return;S.dg=!S.dg;commit()};
+$("hFp").onclick=()=>{if(S.done||S.fp)return;S.fp=true;mark(2)};
 $("chips").onclick=e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const r=+b.dataset.j;S.joker=S.joker===r?0:r;commit()};
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>newGame(b.dataset.mode));
 $("copy").onclick=async()=>{const el=$("cText"),msg=$("copied");msg.hidden=false;
   try{await navigator.clipboard.writeText(el.value);msg.textContent="Copied – now paste it in the comments."}
   catch(e){el.focus();el.select();msg.textContent="Select the text above and copy it."}};
 document.addEventListener("keydown",e=>{if(e.target.closest("textarea,input"))return;
+  if(M().opts){if(/^[0-9]$/.test(e.key)&&M().opts.includes(+e.key)){mark(+e.key);e.preventDefault()}else if(e.key==="Backspace"){undo();e.preventDefault()}return}
   if(e.key==="ArrowRight"||e.key==="y"||e.key==="Y"){mark(1);e.preventDefault()}
   else if(e.key==="n"||e.key==="N"){mark(0);e.preventDefault()}
   else if(e.key==="Backspace"){undo();e.preventDefault()}});
 function start(data){
   S=(data&&data.mode&&data.marks)?data:load(KG,null);
   const h=(location.hash||"").slice(1);
+  known(h);if(S&&S.mode)known(S.mode);
   if(!S||!MODES[S.mode])S=fresh(MODES[h]?h:"qn1");
   else if(MODES[h]&&h!==S.mode&&(!S.marks.length||S.done))S=fresh(h);
   render();
 }
 hot&&hot.snapshot&&hot.snapshot(()=>S);
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(MODES[h]&&h!==S.mode&&(!S.marks.length||S.done)){S=fresh(h);commit()}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);known(h);if(MODES[h]&&h!==S.mode&&(!S.marks.length||S.done)){S=fresh(h);commit()}});
 }
 </script>
 </body>
